@@ -2,25 +2,17 @@ public import Cardinal
 public import Rate
 
 extension SMPTE_ST_12 {
-    /// A time address, hours:minutes:seconds:frames, counted at a whole nominal rate.
-    ///
-    /// With drop-frame counting, used at 30000/1001 and 60000/1001 frames per second, frame
-    /// numbers 0 and 1 (0 to 3 at 60) are skipped at the start of every minute except every
-    /// tenth, so the address keeps step with clock time. The separator before the frames is
-    /// then a semicolon.
-    public struct Timecode: Sendable, Hashable {
+    @frozen public struct Timecode: Sendable, Hashable {
         public let hours: Int
         public let minutes: Int
         public let seconds: Int
         public let frames: Int
-        /// The nominal count the address is counted at.
         public let nominal: Nominal
         public let counting: Counting
     }
 }
 
 extension SMPTE_ST_12.Timecode {
-    /// The address of the frame `count` frames after 00:00:00:00.
     public init(frame count: Cardinal, nominal: Nominal, counting: Counting) throws(SMPTE_ST_12.Timecode.Error) {
         let perSecond = nominal.frames
         let skipped = counting == .drop ? perSecond / 15 : 0
@@ -43,8 +35,6 @@ extension SMPTE_ST_12.Timecode {
         )
     }
 
-    /// How many frames this address lies after 00:00:00:00 at its own nominal, the inverse of
-    /// `init(frame:nominal:counting:)` for any frame within a day.
     public var frame: Cardinal {
         let perSecond = nominal.frames
         let minutes = 60 * hours + self.minutes
@@ -55,8 +45,6 @@ extension SMPTE_ST_12.Timecode {
 }
 
 extension SMPTE_ST_12.Timecode {
-    /// The address of the frame `count` frames after 00:00:00:00 when frames arrive at exactly `rate` a
-    /// second, counted the way `Nominal.counting(_:)` says. Fails with `.uncounted` for a rate ST 12-1 does not count.
     public init(frame count: Cardinal, at rate: Rate) throws(SMPTE_ST_12.Timecode.Error) {
         guard let (nominal, counting) = Nominal.counting(rate) else { throw .uncounted(rate) }
         try self.init(frame: count, nominal: nominal, counting: counting)
