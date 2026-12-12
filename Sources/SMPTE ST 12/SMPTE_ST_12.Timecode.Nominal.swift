@@ -26,9 +26,15 @@ extension SMPTE_ST_12.Timecode.Nominal {
 
 extension SMPTE_ST_12.Timecode.Nominal {
     public static func counting(_ rate: Rate) -> (nominal: Self, counting: SMPTE_ST_12.Timecode.Counting)? {
+        guard
+            let numerator = rate.frequency.numerator.exactly(Int.self),
+            let denominator = rate.frequency.denominator.exactly(Int.self)
+        else { return nil }
+        let (slowed, overflow) = numerator.multipliedReportingOverflow(by: 1001)
         for candidate in Self.allCases {
-            if rate.frequency == Rational(candidate.frames) { return (candidate, .nonDrop) }
-            if rate.frequency * Rational(1001) == Rational(candidate.frames * 1000) {
+            if denominator == 1, numerator == candidate.frames { return (candidate, .nonDrop) }
+            let (whole, wide) = denominator.multipliedReportingOverflow(by: candidate.frames * 1000)
+            if !overflow, !wide, slowed == whole {
                 return (candidate, candidate.frames % 30 == 0 ? .drop : .nonDrop)
             }
         }
