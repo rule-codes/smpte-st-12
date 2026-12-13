@@ -1,7 +1,7 @@
 public import Cardinal
 public import Rate
 
-extension SMPTE_ST_12 {
+extension SMPTE.ST.`12` {
     @frozen public struct Timecode: Sendable, Hashable {
         public let hours: Int
         public let minutes: Int
@@ -12,8 +12,8 @@ extension SMPTE_ST_12 {
     }
 }
 
-extension SMPTE_ST_12.Timecode {
-    public init(frame count: Cardinal, nominal: Nominal, counting: Counting) throws(SMPTE_ST_12.Timecode.Error) {
+extension SMPTE.ST.`12`.Timecode {
+    public init(frame count: Cardinal, nominal: Nominal, counting: Counting) throws(SMPTE.ST.`12`.Timecode.Error) {
         let perSecond = nominal.frames
         let skipped = counting == .drop ? perSecond / 15 : 0
         guard counting == .nonDrop || perSecond % 30 == 0 else { throw .drop(nominal) }
@@ -44,14 +44,14 @@ extension SMPTE_ST_12.Timecode {
     }
 }
 
-extension SMPTE_ST_12.Timecode {
-    public init(frame count: Cardinal, at rate: Rate) throws(SMPTE_ST_12.Timecode.Error) {
+extension SMPTE.ST.`12`.Timecode {
+    public init(frame count: Cardinal, at rate: Rate) throws(SMPTE.ST.`12`.Timecode.Error) {
         guard let (nominal, counting) = Nominal.counting(rate) else { throw .uncounted(rate) }
         try self.init(frame: count, nominal: nominal, counting: counting)
     }
 }
 
-extension SMPTE_ST_12.Timecode: CustomStringConvertible {
+extension SMPTE.ST.`12`.Timecode: CustomStringConvertible {
     public var description: String {
         func two(_ value: Int) -> String { value < 10 ? "0\(value)" : "\(value)" }
         return "\(two(hours)):\(two(minutes)):\(two(seconds))\(counting == .drop ? ";" : ":")\(two(frames))"

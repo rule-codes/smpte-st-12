@@ -17,6 +17,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/rate", branch: "main"),
+        .package(url: "https://github.com/rule-codes/smpte", branch: "main"),
     ],
     targets: [
         .target(
@@ -24,6 +25,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Rate", package: "rate"),
+                .product(name: "SMPTE", package: "smpte"),
             ]
         ),
         .testTarget(
