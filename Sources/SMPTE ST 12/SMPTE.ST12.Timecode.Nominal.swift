@@ -1,6 +1,6 @@
 public import Rate
 
-extension SMPTE.ST.`12`.Timecode {
+extension SMPTE.ST12.Timecode {
     @frozen public enum Nominal: Sendable, Hashable, CaseIterable {
         case twentyFour
         case twentyFive
@@ -11,7 +11,7 @@ extension SMPTE.ST.`12`.Timecode {
     }
 }
 
-extension SMPTE.ST.`12`.Timecode.Nominal {
+extension SMPTE.ST12.Timecode.Nominal {
     public var frames: Int {
         switch self {
         case .twentyFour: 24
@@ -24,8 +24,8 @@ extension SMPTE.ST.`12`.Timecode.Nominal {
     }
 }
 
-extension SMPTE.ST.`12`.Timecode.Nominal {
-    public static func counting(_ rate: Rate) -> (nominal: Self, counting: SMPTE.ST.`12`.Timecode.Counting)? {
+extension SMPTE.ST12.Timecode.Nominal {
+    public static func counting(_ rate: Rate) -> (nominal: Self, counting: SMPTE.ST12.Timecode.Counting)? {
         guard
             let numerator = rate.frequency.numerator.exactly(Int.self),
             let denominator = rate.frequency.denominator.exactly(Int.self)

@@ -4,8 +4,8 @@ import SMPTE_ST_12
 import Testing
 
 @Suite struct `Timecode Tests` {
-    static func address(_ frame: UInt, _ nominal: SMPTE.ST.`12`.Timecode.Nominal, _ counting: SMPTE.ST.`12`.Timecode.Counting) throws -> String {
-        try SMPTE.ST.`12`.Timecode(frame: Cardinal(frame), nominal: nominal, counting: counting).description
+    static func address(_ frame: UInt, _ nominal: SMPTE.ST12.Timecode.Nominal, _ counting: SMPTE.ST12.Timecode.Counting) throws -> String {
+        try SMPTE.ST12.Timecode(frame: Cardinal(frame), nominal: nominal, counting: counting).description
     }
 
     @Test func `29.97 drop-frame skips frames 0 and 1 each minute except every tenth`() throws {
@@ -28,33 +28,33 @@ import Testing
     }
 
     @Test func `every frame of a day maps to its address and back`() throws {
-        for (nominal, counting) in [(SMPTE.ST.`12`.Timecode.Nominal.thirty, SMPTE.ST.`12`.Timecode.Counting.drop), (.sixty, .drop), (.twentyFive, .nonDrop)] {
+        for (nominal, counting) in [(SMPTE.ST12.Timecode.Nominal.thirty, SMPTE.ST12.Timecode.Counting.drop), (.sixty, .drop), (.twentyFive, .nonDrop)] {
             for frame in stride(from: 0, to: UInt(nominal.frames) * 86_000, by: 7) {
-                let address = try SMPTE.ST.`12`.Timecode(frame: Cardinal(frame), nominal: nominal, counting: counting)
+                let address = try SMPTE.ST12.Timecode(frame: Cardinal(frame), nominal: nominal, counting: counting)
                 #expect(address.frame == Cardinal(frame))
             }
         }
     }
 
     @Test func `an address counts back at the rate it was made with`() throws {
-        let address = try SMPTE.ST.`12`.Timecode(frame: Cardinal(1800 as UInt), nominal: .thirty, counting: .drop)
+        let address = try SMPTE.ST12.Timecode(frame: Cardinal(1800 as UInt), nominal: .thirty, counting: .drop)
         #expect(address.nominal == .thirty)
         #expect(address.frame == Cardinal(1800 as UInt))
-        let twentyFive = try SMPTE.ST.`12`.Timecode(frame: Cardinal(1800 as UInt), nominal: .twentyFive, counting: .nonDrop)
+        let twentyFive = try SMPTE.ST12.Timecode(frame: Cardinal(1800 as UInt), nominal: .twentyFive, counting: .nonDrop)
         #expect(twentyFive.description == "00:01:12:00")
         #expect(twentyFive.frame == Cardinal(1800 as UInt))
     }
 
     @Test func `drop-frame is refused where it is undefined`() {
-        #expect(throws: SMPTE.ST.`12`.Timecode.Error.drop(.twentyFive)) {
-            try SMPTE.ST.`12`.Timecode(frame: Cardinal(0 as UInt), nominal: .twentyFive, counting: .drop)
+        #expect(throws: SMPTE.ST12.Timecode.Error.drop(.twentyFive)) {
+            try SMPTE.ST12.Timecode(frame: Cardinal(0 as UInt), nominal: .twentyFive, counting: .drop)
         }
     }
 }
 
 extension `Timecode Tests` {
     @Test func `an exact frame rate is counted at its nominal rate, dropping only at 30000 and 60000 over 1001`() throws {
-        typealias Nominal = SMPTE.ST.`12`.Timecode.Nominal
+        typealias Nominal = SMPTE.ST12.Timecode.Nominal
         for nominal in Nominal.allCases {
             let whole = try #require(Nominal.counting(try Rate(Integer(nominal.frames))))
             #expect(whole.nominal == nominal && whole.counting == .nonDrop)
@@ -70,17 +70,17 @@ extension `Timecode Tests` {
 
     @Test func `a frame's address at an exact rate is its address at the nominal rate`() throws {
         let ntsc = try Rate(30000, per: 1001)
-        #expect(try SMPTE.ST.`12`.Timecode(frame: 1800, at: ntsc).description == "00:01:00;02")
-        #expect(try SMPTE.ST.`12`.Timecode(frame: 107_892, at: ntsc).description == "01:00:00;00")
-        #expect(try SMPTE.ST.`12`.Timecode(frame: 900, at: Rate(30)).description == "00:00:30:00")
-        #expect(try SMPTE.ST.`12`.Timecode(frame: 86_399, at: Rate(24000, per: 1001)).description == "00:59:59:23")
+        #expect(try SMPTE.ST12.Timecode(frame: 1800, at: ntsc).description == "00:01:00;02")
+        #expect(try SMPTE.ST12.Timecode(frame: 107_892, at: ntsc).description == "01:00:00;00")
+        #expect(try SMPTE.ST12.Timecode(frame: 900, at: Rate(30)).description == "00:00:30:00")
+        #expect(try SMPTE.ST12.Timecode(frame: 86_399, at: Rate(24000, per: 1001)).description == "00:59:59:23")
         let odd = try Rate(2997, per: 100)
-        #expect(throws: SMPTE.ST.`12`.Timecode.Error.uncounted(odd)) { try SMPTE.ST.`12`.Timecode(frame: 0, at: odd) }
+        #expect(throws: SMPTE.ST12.Timecode.Error.uncounted(odd)) { try SMPTE.ST12.Timecode(frame: 0, at: odd) }
     }
 
     @Test func `Rate in these tests is swift-rate's exact rate`() throws {
         let ntsc: Rate = try Rate(30000, per: 1001)
-        let counted = try #require(SMPTE.ST.`12`.Timecode.Nominal.counting(ntsc))
+        let counted = try #require(SMPTE.ST12.Timecode.Nominal.counting(ntsc))
         #expect(counted.nominal == .thirty && counted.counting == .drop)
     }
 }
