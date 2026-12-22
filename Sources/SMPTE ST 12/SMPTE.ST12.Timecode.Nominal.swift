@@ -1,7 +1,7 @@
 public import Rate
 
 extension SMPTE.ST12.Timecode {
-    @frozen public enum Nominal: Sendable, Hashable, CaseIterable {
+    @frozen public enum Nominal: Hashable, CaseIterable {
         case twentyFour
         case twentyFive
         case thirty

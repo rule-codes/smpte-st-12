@@ -2,7 +2,7 @@ public import Cardinal
 public import Rate
 
 extension SMPTE.ST12 {
-    @frozen public struct Timecode: Sendable, Hashable {
+    @frozen public struct Timecode: Hashable {
         public let hours: Int
         public let minutes: Int
         public let seconds: Int
