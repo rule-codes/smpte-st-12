@@ -1,1 +1,1 @@
-@_exported public import SMPTE
+@_exported public import SMPTE_ST

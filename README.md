@@ -27,8 +27,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### SMPTE_ST_12
 
-- `SMPTE.ST12` (enum)
-- `SMPTE.ST12.Timecode` (struct)
-- `SMPTE.ST12.Timecode.Counting` (enum)
-- `SMPTE.ST12.Timecode.Error` (enum)
-- `SMPTE.ST12.Timecode.Nominal` (enum)
+- `SMPTE.ST.12` (enum)
+- `SMPTE.ST.12.1` (enum)
+- `SMPTE.ST.12.1.Timecode` (struct)
+- `SMPTE.ST.12.1.Timecode.Counting` (enum)
+- `SMPTE.ST.12.1.Timecode.Error` (enum)
+- `SMPTE.ST.12.1.Timecode.Nominal` (enum)
+- `SMPTE.ST.12.Timecode` (typealias)
+- `SMPTE.ST12` (typealias)
