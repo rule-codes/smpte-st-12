@@ -15,26 +15,18 @@ let package = Package(
         .library(name: "SMPTE ST 12", targets: ["SMPTE ST 12"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
-        .package(url: "https://github.com/rule-codes/rate", branch: "main"),
-        .package(url: "https://github.com/rule-codes/smpte-st", branch: "main"),
+        .package(url: "https://github.com/rule-codes/smpte-st", branch: "main")
     ],
     targets: [
         .target(
             name: "SMPTE ST 12",
             dependencies: [
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Rate", package: "rate"),
-                .product(name: "SMPTE ST", package: "smpte-st"),
+                .product(name: "SMPTE ST", package: "smpte-st")
             ]
         ),
         .testTarget(
             name: "SMPTE ST 12 Tests",
-            dependencies: [
-                .target(name: "SMPTE ST 12"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Rate", package: "rate"),
-            ]
+            dependencies: [.target(name: "SMPTE ST 12")]
         ),
     ],
     swiftLanguageModes: [.v6]

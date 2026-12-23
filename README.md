@@ -1,6 +1,6 @@
 # smpte-st-12
 
-Use this package when you need to turn a frame count into an SMPTE timecode address such as 01:00:00;00, or an address back into a frame count.
+Use this package when you write a Swift package for a part of SMPTE ST 12, on time and control code, and need the shared namespace to put it in.
 
 Class: standard.
 
@@ -28,10 +28,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### SMPTE_ST_12
 
 - `SMPTE.ST.12` (enum)
-- `SMPTE.ST.12.1` (enum)
-- `SMPTE.ST.12.1.Timecode` (struct)
-- `SMPTE.ST.12.1.Timecode.Counting` (enum)
-- `SMPTE.ST.12.1.Timecode.Error` (enum)
-- `SMPTE.ST.12.1.Timecode.Nominal` (enum)
-- `SMPTE.ST.12.Timecode` (typealias)
-- `SMPTE.ST12` (typealias)
