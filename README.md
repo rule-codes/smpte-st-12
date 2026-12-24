@@ -1,6 +1,6 @@
 # smpte-st-12
 
-Use this package when you write a Swift package for a part of SMPTE ST 12, on time and control code, and need the shared namespace to put it in.
+Use this package when you need to turn a frame count into an SMPTE timecode address such as 01:00:00;00, or an address back into a frame count.
 
 Class: standard.
 
